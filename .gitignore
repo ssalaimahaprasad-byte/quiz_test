@@ -1,0 +1,34 @@
+# Python virtual environments
+.venv/
+venv/
+backend/venv/
+ENV/
+
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment variables & secrets (NEVER commit!)
+.env
+.env.*
+!.env.example
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# Local SQLite databases & SSL certs
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+
+# Vercel & editor artifacts
+.vercel/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+# Exclude virtualenvs, caches, local DBs, dev tools, and docs from Vercel deployments
+.git
+.venv
+venv
+backend/venv
+__pycache__
+*.pyc
+*.pyo
+.pytest_cache
+.vscode
+.env
+.env.*
+backend/.env
+backend/.env.*
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.pem
+tests
+load_tests
+docs
+database
+pyrightconfig.json
+README.md
+backend/requirements.txt

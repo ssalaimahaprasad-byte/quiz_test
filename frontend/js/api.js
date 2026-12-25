@@ -1,5 +1,8 @@
 /* Shared API client, auth storage, XSS escaping, and download helpers. */
-const API_BASE = "";
+// Defaults to same-origin ("") on Vercel & local FastAPI server (never hardcoded to localhost).
+const API_BASE = (window.APP_CONFIG && typeof window.APP_CONFIG.API_BASE === "string")
+  ? window.APP_CONFIG.API_BASE.replace(/\/$/, "")
+  : "";
 
 const Auth = {
   _keys(role) {

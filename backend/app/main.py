@@ -1,4 +1,6 @@
 """Main FastAPI application entry point for Smart AI-Powered Online Quiz Application."""
+import sys
+import traceback
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -28,6 +30,8 @@ from app.routes import (
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 FRONTEND_DIR = PROJECT_ROOT / "frontend"
 
+_startup_error: str | None = None
+
 
 def _ensure_bootstrap_admin() -> None:
     """Create initial admin account only if admins table is empty."""
@@ -55,8 +59,35 @@ def _ensure_bootstrap_admin() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    init_db()
-    _ensure_bootstrap_admin()
+    global _startup_error
+    cfg = get_settings()
+    _startup_error = None
+
+    if cfg.is_vercel and "dev-only-insecure-secret" in cfg.JWT_SECRET_KEY:
+        print(
+            "[SECURITY WARNING] JWT_SECRET_KEY is using the default dev placeholder. Set JWT_SECRET_KEY in Vercel Environment Variables!",
+            file=sys.stderr,
+            flush=True,
+        )
+
+    if not cfg.SKIP_DB_INIT_ON_STARTUP:
+        try:
+            if cfg.is_vercel and not cfg.has_external_database:
+                print(
+                    "[VERCEL DB WARNING] DATABASE_URL is not set to Aiven Cloud MySQL; falling back to ephemeral /tmp SQLite.",
+                    file=sys.stderr,
+                    flush=True,
+                )
+            init_db()
+            _ensure_bootstrap_admin()
+        except Exception as exc:
+            _startup_error = f"{type(exc).__name__}: {exc}"
+            print(f"[STARTUP DB ERROR] {_startup_error}", file=sys.stderr, flush=True)
+            traceback.print_exc(file=sys.stderr)
+            # On Vercel serverless, allow app to start so /api/health returns a clear 503 JSON
+            # instead of crashing the entire worker with an opaque FUNCTION_INVOCATION_FAILED.
+            if not cfg.is_vercel:
+                raise
     yield
 
 
@@ -68,6 +99,7 @@ app = FastAPI(
     description="Secure, AI-powered online quiz platform built with FastAPI, SQLAlchemy (Aiven Cloud MySQL), and Vanilla JS.",
     lifespan=lifespan,
 )
+
 
 # Security headers middleware
 @app.middleware("http")
@@ -107,21 +139,39 @@ app.include_router(settings_route.router)
 
 @app.get("/api/health", tags=["Health"])
 def health_check():
+    if cfg.is_vercel and not cfg.has_external_database:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "database": "not_configured",
+                "detail": "DATABASE_URL is not configured for production. Set DATABASE_URL to your Aiven Cloud MySQL URI in Vercel Environment Variables.",
+            },
+        )
     try:
         with engine.connect() as conn:
             conn.execute(text("SELECT 1"))
         db_status = "ok"
     except Exception as exc:
-        return JSONResponse(status_code=503, content={"status": "error", "database": str(exc)})
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "database": "unreachable",
+                "detail": f"{type(exc).__name__}: {str(exc)[:240]}",
+                "startup_error": _startup_error,
+            },
+        )
     return {
         "status": "ok",
         "app": cfg.APP_NAME,
         "database": db_status,
         "db_dialect": engine.dialect.name,
+        "runtime": "vercel" if cfg.is_vercel else "server",
     }
 
 
-# Serve Frontend Static Assets & HTML pages cleanly
+# Serve Frontend Static Assets & HTML pages cleanly (used for local dev; Vercel CDN serves frontend/)
 if FRONTEND_DIR.exists():
     for folder in ("css", "js", "assets"):
         sub = FRONTEND_DIR / folder

@@ -1,5 +1,7 @@
 """SQLAlchemy database engine, pooling, SSL setup (Aiven MySQL), and session management."""
+import ssl
 from contextlib import contextmanager
+from pathlib import Path
 from typing import Generator
 
 from sqlalchemy import create_engine, event
@@ -15,12 +17,40 @@ class Base(DeclarativeBase):
     pass
 
 
+def _build_mysql_ssl_context(settings) -> ssl.SSLContext:
+    """Build a PyMySQL-compatible SSLContext (never passes unsupported `ssl_mode` dicts)."""
+    ca_content = (settings.DB_SSL_CA_CONTENT or "").strip()
+    ca_value = (settings.DB_SSL_CA or "").strip()
+
+    # Allow pasting the PEM contents into either DB_SSL_CA_CONTENT or DB_SSL_CA
+    if not ca_content and "-----BEGIN" in ca_value:
+        ca_content = ca_value
+        ca_value = ""
+
+    if ca_content:
+        pem = ca_content.replace("\\n", "\n")
+        ctx = ssl.create_default_context(cadata=pem)
+    elif ca_value and Path(ca_value).is_file():
+        ctx = ssl.create_default_context(cafile=ca_value)
+    else:
+        try:
+            import certifi
+            ctx = ssl.create_default_context(cafile=certifi.where())
+        except Exception:
+            ctx = ssl.create_default_context()
+
+    if not settings.DB_SSL_VERIFY:
+        ctx.check_hostname = False
+        ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
 def _build_engine() -> Engine:
     settings = get_settings()
-    url = settings.DATABASE_URL
+    url = settings.normalized_database_url
 
     if settings.is_sqlite:
-        # SQLite for local dev/testing (single-file with WAL mode for concurrency)
+        # SQLite for local dev/testing (WAL mode for local concurrency; safely ignored if unsupported)
         engine = create_engine(
             url,
             connect_args={"check_same_thread": False, "timeout": 30},
@@ -32,29 +62,33 @@ def _build_engine() -> Engine:
         def _set_sqlite_pragma(dbapi_connection, connection_record):
             cursor = dbapi_connection.cursor()
             cursor.execute("PRAGMA foreign_keys=ON;")
-            cursor.execute("PRAGMA journal_mode=WAL;")
-            cursor.execute("PRAGMA synchronous=NORMAL;")
+            try:
+                cursor.execute("PRAGMA journal_mode=WAL;")
+                cursor.execute("PRAGMA synchronous=NORMAL;")
+            except Exception:
+                pass
             cursor.execute("PRAGMA busy_timeout=30000;")
             cursor.close()
 
         return engine
 
     # Primary production configuration: Aiven Cloud MySQL 8.x with QueuePool + SSL
-    connect_args = {"charset": "utf8mb4"}
-    if settings.DB_SSL_REQUIRED or settings.DB_SSL_CA:
-        if settings.DB_SSL_CA:
-            connect_args["ssl"] = {"ca": settings.DB_SSL_CA}
-        else:
-            # Verify SSL using system trust store when required without custom CA file
-            connect_args["ssl"] = {"ssl_mode": "VERIFY_IDENTITY"}
+    connect_args = {
+        "charset": "utf8mb4",
+        "connect_timeout": 10,
+        "read_timeout": 25,
+        "write_timeout": 25,
+    }
+    if settings.effective_ssl_required:
+        connect_args["ssl"] = _build_mysql_ssl_context(settings)
 
     return create_engine(
         url,
         poolclass=QueuePool,
-        pool_size=settings.DB_POOL_SIZE,
-        max_overflow=settings.DB_MAX_OVERFLOW,
-        pool_timeout=settings.DB_POOL_TIMEOUT,
-        pool_recycle=settings.DB_POOL_RECYCLE,
+        pool_size=settings.effective_pool_size,
+        max_overflow=settings.effective_max_overflow,
+        pool_timeout=min(settings.DB_POOL_TIMEOUT, 15) if settings.is_vercel else settings.DB_POOL_TIMEOUT,
+        pool_recycle=min(settings.DB_POOL_RECYCLE, 300) if settings.is_vercel else settings.DB_POOL_RECYCLE,
         pool_pre_ping=True,
         connect_args=connect_args,
         future=True,
