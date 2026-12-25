@@ -1,0 +1,8 @@
+{
+  "venvPath": ".",
+  "venv": ".venv",
+  "extraPaths": ["backend"],
+  "include": ["backend", "tests", "database"],
+  "pythonVersion": "3.12",
+  "pythonPlatform": "Windows"
+}

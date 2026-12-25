@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Quiz — Smart AI Quiz</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Slim Top Completion Progress Line -->
+  <div class="quiz-top-progress">
+    <div class="quiz-top-progress-fill" id="top-progress-fill"></div>
+  </div>
+
+  <!-- Distraction-Free Dark Navy Header -->
+  <header class="quiz-header">
+    <div style="min-width:0;">
+      <div style="font-family:var(--font-display);font-weight:700;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="quiz-title-hdr">Loading Quiz...</div>
+      <div class="quiz-sync-pill" id="save-status-hdr">
+        <span class="status-dot pulse" style="color:var(--success);"></span> Connecting...
+      </div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:12px;flex-shrink:0;">
+      <div class="timer-pill" id="timer-pill" title="Individual server-synced remaining time">
+        <span id="timer-ico"></span>
+        <span id="timer-display">--:--</span>
+      </div>
+      <button type="button" class="btn btn-success btn-sm" id="top-submit-btn">Submit Quiz</button>
+    </div>
+  </header>
+
+  <main class="quiz-layout">
+    <div>
+      <!-- Progress & View Mode Bar -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:10px;">
+        <div id="progress-label" style="font-size:0.88rem;font-weight:600;color:var(--text-secondary);">Question 0 of 0</div>
+        <div style="display:flex;gap:6px;background:var(--surface);border:1px solid var(--border);padding:3px;border-radius:var(--radius-sm);">
+          <button type="button" class="btn btn-primary btn-sm" id="mode-single-btn">One per page</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="mode-all-btn">Show all</button>
+        </div>
+      </div>
+
+      <div class="quiz-progress-bar">
+        <div class="quiz-progress-fill" id="main-progress-fill"></div>
+      </div>
+
+      <!-- Active Question Card(s) -->
+      <div id="questions-container">
+        <div class="question-card" style="text-align:center;padding:48px 24px;">
+          <span class="spinner dark"></span>
+          <p style="color:var(--text-muted);margin-top:12px;">Loading your randomized quiz questions...</p>
+        </div>
+      </div>
+
+      <!-- Navigation Controls -->
+      <div id="nav-controls" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap;">
+        <button type="button" class="btn btn-outline" id="prev-btn">&larr; Previous</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-btn">Clear Selection</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Next Question &rarr;</button>
+      </div>
+    </div>
+
+    <!-- Question Navigator Aside -->
+    <aside class="card" style="position:sticky;top:82px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 class="card-title">Question Navigator</h3>
+        <span class="badge badge-primary" id="nav-pct-badge">0%</span>
+      </div>
+      <p style="font-size:0.79rem;color:var(--text-light);margin-top:4px;">
+        Jump to any question directly. All selections auto-save.
+      </p>
+
+      <div class="palette-grid" id="palette-grid"></div>
+
+      <div class="palette-legend">
+        <span><i class="p-swatch ans"></i> Answered</span>
+        <span><i class="p-swatch"></i> Unanswered</span>
+        <span><i class="p-swatch cur"></i> Current</span>
+      </div>
+
+      <div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:6px;">
+        <div style="display:flex;justify-content:space-between;"><span>Answered</span><strong style="color:var(--success-dark);" id="count-answered">0</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Unanswered</span><strong id="count-unanswered">0</strong></div>
+        <div id="neg-mark-note" class="alert alert-warning" style="margin:6px 0 0;padding:8px 10px;font-size:0.78rem;display:none;"></div>
+      </div>
+
+      <button type="button" class="btn btn-student" style="width:100%;margin-top:16px;" id="aside-submit-btn">
+        Submit Quiz
+      </button>
+    </aside>
+  </main>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/quiz.js?v=2"></script>
+</body>
+</html>

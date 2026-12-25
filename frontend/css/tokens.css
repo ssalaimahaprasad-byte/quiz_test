@@ -1,0 +1,122 @@
+/* ==========================================================================
+   ROYAL PRESTIGE — Design System Tokens
+   Smart AI Quiz Academic Platform
+   Consistent across Admin & Student portals (light & dark surfaces).
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap");
+
+:root {
+  /* ---- Royal Prestige Primary Palette ---- */
+  --midnight: #111827;          /* Admin sidebar & selected dark surfaces */
+  --midnight-elevated: #1f2937; /* Cards/pills inside dark surfaces */
+  --midnight-hover: #263142;    /* Subtle dark hover state */
+  --midnight-border: #2b3546;   /* Subtle border on dark surfaces */
+
+  --gold: #c6a15b;              /* Champagne Gold (sparing premium accents) */
+  --gold-hover: #b48f48;
+  --gold-dark: #8c6d31;         /* Accessible gold text on light surfaces */
+  --gold-soft: #fbf6ec;
+  --gold-border: #e6d4ad;
+
+  --royal: #3157d5;             /* Royal Blue (primary actions & active nav) */
+  --royal-hover: #2546b8;
+  --royal-dark: #1f3ca0;
+  --royal-light: #5273df;
+  --royal-soft: #eef2fd;
+  --royal-border: #cad6f8;
+
+  --pearl: #f5f6fa;             /* Main application background */
+  --white: #ffffff;             /* Dashboard cards & content panels */
+  --slate: #344054;             /* Readable body text & supporting info */
+
+  /* ---- Neutral Surface & Text Hierarchy ---- */
+  --bg: var(--pearl);
+  --surface: var(--white);
+  --surface-alt: #f9fafc;
+  --surface-hover: #eff2f7;
+  --border: #e4e7ec;
+  --border-strong: #d0d5dd;
+
+  --text-heading: var(--midnight);
+  --text: var(--slate);
+  --text-secondary: #344054;
+  --text-muted: #475467;
+  --text-light: #667085;
+  --text-subtle: #98a2b3;
+
+  /* ---- Semantic Status Colors (Consistent Across Portals) ---- */
+  --success: #16a34a;
+  --success-dark: #15803d;
+  --success-soft: #ecfdf3;
+  --success-border: #abefc6;
+
+  --warning: #d97706;
+  --warning-dark: #b45309;
+  --warning-soft: #fffaeb;
+  --warning-border: #fedf89;
+
+  --danger: #dc2626;
+  --danger-dark: #b91c1c;
+  --danger-soft: #fef3f2;
+  --danger-border: #fecdca;
+
+  --info: var(--royal);
+  --info-soft: var(--royal-soft);
+  --info-border: var(--royal-border);
+
+  /* ---- Semantic Aliases (shared Admin & Student consistency) ---- */
+  --primary: var(--royal);
+  --primary-hover: var(--royal-hover);
+  --primary-soft: var(--royal-soft);
+  --accent: var(--gold);
+  --student-accent: var(--royal);
+  --student-soft: var(--royal-soft);
+
+  /* Back-compat aliases mapped strictly to Royal Prestige */
+  --navy-950: #0d1320;
+  --navy-900: var(--midnight);
+  --navy-800: var(--midnight-elevated);
+  --navy-700: #2b3546;
+  --royal-700: var(--royal-dark);
+  --royal-600: var(--royal);
+  --royal-500: var(--royal);
+  --royal-400: var(--royal-light);
+  --royal-100: var(--royal-border);
+  --royal-50: var(--royal-soft);
+  --teal-700: var(--gold-dark);
+  --teal-600: var(--gold);
+  --teal-50: var(--gold-soft);
+  --teal-200: var(--gold-border);
+
+  /* ---- Layout Dimensions ---- */
+  --sidebar-bg: var(--midnight);
+  --sidebar-text: #d0d5dd;
+  --sidebar-width: 264px;
+  --sidebar-collapsed-width: 78px;
+  --topbar-height: 66px;
+
+  /* ---- Typography ---- */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  /* ---- Radii ---- */
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* ---- Refined Elevation Shadows (Midnight-tinted, subtle) ---- */
+  --shadow-xs: 0 1px 2px rgba(17, 24, 39, 0.04);
+  --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.05), 0 1px 2px rgba(17, 24, 39, 0.03);
+  --shadow: 0 4px 16px rgba(17, 24, 39, 0.06), 0 1px 2px rgba(17, 24, 39, 0.03);
+  --shadow-md: 0 10px 26px rgba(17, 24, 39, 0.08);
+  --shadow-lg: 0 20px 44px rgba(17, 24, 39, 0.14);
+
+  /* ---- Transitions ---- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms var(--ease);
+  --t-med: 220ms var(--ease);
+}

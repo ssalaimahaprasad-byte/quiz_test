@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="tailGold" x1="25" y1="30" x2="49" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D9BA7B"/>
+      <stop offset="100%" stop-color="#C6A15B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Midnight Navy Squircle Badge with restrained Royal Blue & Champagne Gold frame -->
+  <rect x="2" y="2" width="60" height="60" rx="17" fill="#111827"/>
+  <rect x="3" y="3" width="58" height="58" rx="16" stroke="#C6A15B" stroke-opacity="0.45" stroke-width="1.5"/>
+
+  <!-- Subtle Royal Blue architectural dot nodes -->
+  <circle cx="14" cy="18" r="1.4" fill="#3157D5" fill-opacity="0.8"/>
+  <circle cx="16" cy="48" r="1.2" fill="#C6A15B" fill-opacity="0.6"/>
+  <circle cx="50" cy="44" r="1.3" fill="#3157D5" fill-opacity="0.8"/>
+
+  <!-- Crisp Open "Q" Ring (Pure White) -->
+  <path d="M40.5 18.8A16.5 16.5 0 1 0 47.6 32"
+        stroke="#FFFFFF" stroke-width="5.6" stroke-linecap="round"/>
+
+  <!-- Royal Blue precision checkmark inside the Q -->
+  <path d="M23.5 32.8L29.6 38.9L41.8 26.2"
+        stroke="#3157D5" stroke-width="4.9" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Champagne Gold swept "Q" tail -->
+  <path d="M38.5 39.2L47.5 48.2"
+        stroke="url(#tailGold)" stroke-width="5.6" stroke-linecap="round"/>
+
+  <!-- Champagne Gold Four-Point AI Spark -->
+  <path d="M46.5 11.5L48.3 17.2L54 19L48.3 20.8L46.5 26.5L44.7 20.8L39 19L44.7 17.2L46.5 11.5Z"
+        fill="#C6A15B"/>
+  <circle cx="53.2" cy="12.2" r="1.6" fill="#FFFFFF" fill-opacity="0.92"/>
+</svg>

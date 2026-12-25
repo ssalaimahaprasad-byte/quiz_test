@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — Smart AI Quiz</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell" id="app-shell">
+    <!-- Collapsible SaaS Sidebar (All 10 Sections) -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="sidebar-brand-left">
+          <img src="assets/logo.svg" alt="Smart AI Quiz" />
+          <div class="sidebar-brand-text">
+            <strong>Smart AI Quiz</strong>
+            <span>Admin Console</span>
+          </div>
+        </div>
+        <button type="button" class="sidebar-collapse-btn" id="sidebar-collapse-btn" title="Collapse / expand sidebar"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <button type="button" class="nav-item active" data-section="dashboard" title="Dashboard"><span class="nav-ico" data-ico="dashboard"></span><span class="nav-label">Dashboard</span></button>
+        <button type="button" class="nav-item" data-section="students" title="Student Management"><span class="nav-ico" data-ico="students"></span><span class="nav-label">Student Management</span></button>
+
+        <div class="nav-section-label">Assessment Studio</div>
+        <button type="button" class="nav-item" data-section="ai-generator" title="AI Question Generator"><span class="nav-ico" data-ico="sparkles"></span><span class="nav-label">AI Question Generator</span></button>
+        <button type="button" class="nav-item" data-section="question-bank" title="Question Bank"><span class="nav-ico" data-ico="book"></span><span class="nav-label">Question Bank</span></button>
+        <button type="button" class="nav-item" data-section="quizzes" title="Quiz Management"><span class="nav-ico" data-ico="clipboard"></span><span class="nav-label">Quiz Management</span></button>
+        <button type="button" class="nav-item" data-section="monitoring" title="Live Monitoring"><span class="nav-ico" data-ico="activity"></span><span class="nav-label">Live Monitoring</span></button>
+
+        <div class="nav-section-label">Insights &amp; System</div>
+        <button type="button" class="nav-item" data-section="results" title="Results &amp; Analytics"><span class="nav-ico" data-ico="chart"></span><span class="nav-label">Results &amp; Analytics</span></button>
+        <button type="button" class="nav-item" data-section="reports" title="Reports"><span class="nav-ico" data-ico="file"></span><span class="nav-label">Reports</span></button>
+        <button type="button" class="nav-item" data-section="settings" title="Settings"><span class="nav-ico" data-ico="settings"></span><span class="nav-label">Settings</span></button>
+
+        <button type="button" class="nav-item logout-item" id="admin-logout-btn" title="Logout"><span class="nav-ico" data-ico="logout"></span><span class="nav-label">Logout</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="sidebar-status-dot"></span>
+        <span class="sidebar-footer-text" id="sidebar-admin-info">System Online</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="main-area">
+      <!-- Enterprise Top Navbar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Open menu"></button>
+          <div class="topbar-heading">
+            <h1 class="topbar-title" id="page-title">Dashboard</h1>
+            <span class="topbar-breadcrumb" id="page-breadcrumb">Smart AI Quiz / Overview</span>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <span id="topbar-search-ico"></span>
+            <input type="search" id="global-search-input" placeholder="Quick search students &amp; press Enter..." />
+          </div>
+
+          <!-- Notifications Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" class="notif-btn" id="notif-toggle-btn" title="Recent Activity Notifications" aria-label="Notifications">
+              <span id="notif-ico"></span>
+              <span class="notif-dot" id="notif-dot"></span>
+            </button>
+            <div class="dropdown-menu wide" id="notif-menu">
+              <div class="dropdown-header">
+                <strong>Recent Activity</strong>
+                <span class="badge badge-primary" id="notif-count">0</span>
+              </div>
+              <div class="dropdown-list" id="notif-list">
+                <div class="notif-item"><span>No recent notifications.</span></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Profile Dropdown -->
+          <div class="dropdown-wrap">
+            <button type="button" class="profile-trigger" id="profile-toggle-btn">
+              <span class="avatar" id="admin-avatar">AD</span>
+              <span class="profile-name" id="admin-badge">Admin</span>
+              <span id="profile-caret"></span>
+            </button>
+            <div class="dropdown-menu" id="profile-menu">
+              <div style="padding:8px 12px;">
+                <strong style="display:block;font-size:0.86rem;" id="dd-admin-name">Administrator</strong>
+                <span style="font-size:0.75rem;color:var(--text-light);" id="dd-admin-role">System Admin</span>
+              </div>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item" onclick="switchSection('settings'); document.getElementById('profile-menu').classList.remove('open');"><span data-ico="settings"></span> Settings</button>
+              <button type="button" class="dropdown-item" onclick="switchSection('monitoring'); document.getElementById('profile-menu').classList.remove('open');"><span data-ico="activity"></span> Live Monitoring</button>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" id="dd-logout-btn"><span data-ico="logout"></span> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content-body">
+        <!-- 1. DASHBOARD -->
+        <section id="sec-dashboard" class="section-view active">
+          <div class="section-intro">
+            <div>
+              <h2>Platform Overview</h2>
+              <p>Real-time summary of students, quizzes, question bank balance, and recent assessment activity.</p>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('ai-generator')" id="dash-cta-ai">AI Generator</button>
+              <button type="button" class="btn btn-primary btn-sm" onclick="switchSection('quizzes')" id="dash-cta-quiz">Manage Quizzes</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-6" id="dash-kpis"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Question Bank Difficulty Mix</h2>
+                  <p class="card-subtitle">Approved active MCQs ready for quizzes</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('ai-generator')">+ Generate</button>
+              </div>
+              <div id="dash-diff-chart"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Upcoming Quiz Schedule</h2>
+                  <p class="card-subtitle">Published quizzes currently open or scheduled</p>
+                </div>
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('quizzes')">View All</button>
+              </div>
+              <div class="schedule-list" id="dash-schedule-list"></div>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="card card-flush">
+              <div class="card-header">
+                <h2 class="card-title">Latest Quiz Results</h2>
+                <button type="button" class="btn btn-outline btn-sm" onclick="switchSection('results')">Analytics</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Student</th><th>Quiz</th><th>Score</th><th>Status</th></tr></thead>
+                  <tbody id="dash-recent-results"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card card-flush">
+              <div class="card-header">
+                <h2 class="card-title">Recent Activity Log</h2>
+                <span class="badge badge-neutral">Live Audit</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Actor</th><th>Action</th><th>Details</th><th>Time</th></tr></thead>
+                  <tbody id="dash-recent-activity"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. STUDENT MANAGEMENT -->
+        <section id="sec-students" class="section-view">
+          <div class="card card-flush">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Student Management</h2>
+                <p class="card-subtitle">Admin-only provisioning — student self-registration is strictly disabled.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openModal('import-students-modal')" id="btn-imp-stu">Import CSV / Excel</button>
+                <button type="button" class="btn btn-outline btn-sm" id="export-students-btn">Export Excel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="open-add-student-btn">+ Add Student</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="stu-search" class="form-control" placeholder="Search name, Student ID, reg no..." />
+              <select id="stu-dept-filter" class="form-control"><option value="">All Departments</option></select>
+              <select id="stu-year-filter" class="form-control"><option value="">All Years</option></select>
+              <select id="stu-sec-filter" class="form-control"><option value="">All Sections</option></select>
+              <button type="button" class="btn btn-outline btn-sm" id="stu-filter-btn">Apply Filters</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student ID</th>
+                    <th>Student Name</th>
+                    <th>Reg. No</th>
+                    <th>Dept / Year / Sec</th>
+                    <th>Status</th>
+                    <th>Last Login</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="students-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="students-pagination"></div>
+          </div>
+        </section>
+
+        <!-- 3. AI QUESTION GENERATOR -->
+        <section id="sec-ai-generator" class="section-view">
+          <div class="section-intro">
+            <div>
+              <h2>AI Question Generator Studio</h2>
+              <p>Generate syllabus-aligned MCQs, inspect visual difficulty balance, edit or regenerate items, and approve them into the Question Bank.</p>
+            </div>
+            <span class="badge badge-info" id="ai-mode-badge">Checking AI status...</span>
+          </div>
+
+          <div class="grid-ai">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:16px;">Syllabus Configuration</h3>
+              <form id="ai-gen-form">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Subject Name *</label>
+                    <input id="ai-subject" class="form-control" placeholder="e.g., Cloud Computing" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Unit Name *</label>
+                    <input id="ai-unit" class="form-control" placeholder="e.g., Cloud Architecture" required />
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Topic *</label>
+                    <input id="ai-topic" class="form-control" placeholder="e.g., Virtualization" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Subtopic (optional)</label>
+                    <input id="ai-subtopic" class="form-control" placeholder="e.g., Type-1 &amp; Type-2 Hypervisors" />
+                  </div>
+                </div>
+                <div class="form-row-3">
+                  <div class="form-group">
+                    <label>Questions *</label>
+                    <input id="ai-count" type="number" min="1" max="50" value="10" class="form-control" required />
+                  </div>
+                  <div class="form-group">
+                    <label>Difficulty Mode</label>
+                    <select id="ai-difficulty" class="form-control">
+                      <option value="Mixed">Mixed (40 / 30 / 30)</option>
+                      <option value="Easy">All Easy</option>
+                      <option value="Medium">All Medium</option>
+                      <option value="Hard">All Hard</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Language</label>
+                    <input id="ai-language" class="form-control" value="English" />
+                  </div>
+                </div>
+                <div style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 14px;margin-bottom:16px;">
+                  <label class="checkbox-label" style="margin-bottom:8px;">
+                    <input type="checkbox" id="ai-custom-dist-toggle" />
+                    Customize Easy / Medium / Hard counts
+                  </label>
+                  <div class="form-row-3" id="ai-custom-dist-fields" style="display:none;margin-top:8px;">
+                    <div class="form-group" style="margin-bottom:0;"><label>Easy</label><input id="ai-easy-cnt" type="number" min="0" value="4" class="form-control" /></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Medium</label><input id="ai-med-cnt" type="number" min="0" value="3" class="form-control" /></div>
+                    <div class="form-group" style="margin-bottom:0;"><label>Hard</label><input id="ai-hard-cnt" type="number" min="0" value="3" class="form-control" /></div>
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width:100%;" id="ai-gen-btn">Generate Questions for Review</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">Difficulty Distribution Preview</h3>
+              <p class="card-subtitle">Total generated questions always match your requested count.</p>
+              <div id="ai-dist-visual" style="margin:16px 0;"></div>
+              <div class="form-hint" id="ai-dist-preview">For 10 Mixed questions: 4 Easy, 3 Medium, 3 Hard.</div>
+              <div style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:8px;font-size:0.83rem;color:var(--text-muted);">
+                <div><strong>Workflow Guarantee</strong></div>
+                <div>1. Drafts are staged safely outside the Question Bank.</div>
+                <div>2. Preview, edit wording, regenerate, or remove weak items.</div>
+                <div>3. Only questions you approve become eligible for quizzes.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Pending AI Drafts — Review &amp; Approve</h2>
+                <p class="card-subtitle">Mandatory approval step before questions enter the official Question Bank.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="select-all-drafts-btn">Toggle All</button>
+                <button type="button" class="btn btn-success btn-sm" id="approve-selected-drafts-btn">Approve &amp; Save to Bank</button>
+              </div>
+            </div>
+            <div id="ai-drafts-container"></div>
+          </div>
+        </section>
+
+        <!-- 4. QUESTION BANK -->
+        <section id="sec-question-bank" class="section-view">
+          <div class="card card-flush">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Approved Question Bank</h2>
+                <p class="card-subtitle">Search, organize, import, and manage verified quiz questions.</p>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" onclick="openModal('import-questions-modal')" id="btn-imp-q">Import CSV / Excel</button>
+                <button type="button" class="btn btn-outline btn-sm" id="export-questions-btn">Export Excel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="open-add-question-btn">+ Add Question</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="qb-search" class="form-control" placeholder="Search question text..." />
+              <select id="qb-subject-filter" class="form-control"><option value="">All Subjects</option></select>
+              <select id="qb-diff-filter" class="form-control">
+                <option value="">All Difficulties</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+              </select>
+              <select id="qb-source-filter" class="form-control">
+                <option value="">All Sources</option>
+                <option value="ai">AI Approved</option>
+                <option value="manual">Manual</option>
+                <option value="import">Imported</option>
+              </select>
+              <button type="button" class="btn btn-outline btn-sm" id="qb-filter-btn">Apply Filters</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Subject / Topic</th><th>Question</th><th>Difficulty</th><th>Answer</th><th>Source</th><th>Actions</th></tr>
+                </thead>
+                <tbody id="questions-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="questions-pagination"></div>
+          </div>
+        </section>
+
+        <!-- 5. QUIZ MANAGEMENT -->
+        <section id="sec-quizzes" class="section-view">
+          <div class="card card-flush">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Quiz Management</h2>
+                <p class="card-subtitle">Configure scheduling, negative marking, randomized question pools, and review permissions.</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="open-create-quiz-btn">+ Create New Quiz</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Quiz Title</th>
+                    <th>Subject</th>
+                    <th>Pool / Pick</th>
+                    <th>Duration</th>
+                    <th>Marks</th>
+                    <th>Participation</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="quizzes-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. LIVE MONITORING -->
+        <section id="sec-monitoring" class="section-view">
+          <div class="kpi-grid" id="mon-kpis"></div>
+          <div class="card card-flush">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Live &amp; Recent Attempts (Last 24 Hours)</h2>
+                <p class="card-subtitle">Auto-refreshes every 15 seconds while this view is open.</p>
+              </div>
+              <div style="display:flex;gap:8px;align-items:center;">
+                <select id="mon-quiz-filter" class="form-control" style="min-width:190px;padding:7px 10px;"><option value="">All Quizzes</option></select>
+                <button type="button" class="btn btn-outline btn-sm" id="refresh-mon-btn">Refresh</button>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Student</th><th>Dept / Sec</th><th>Quiz</th><th>Progress</th><th>Remaining</th><th>Status</th><th>Last Saved</th></tr>
+                </thead>
+                <tbody id="mon-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7. RESULTS & ANALYTICS -->
+        <section id="sec-results" class="section-view">
+          <div class="kpi-grid" id="res-kpis"></div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Score Distribution</h2>
+                  <p class="card-subtitle">Student count per percentage band</p>
+                </div>
+              </div>
+              <div class="bar-chart" id="res-buckets-chart"></div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Quiz-Wise Average Score</h2>
+                  <p class="card-subtitle">Performance comparison across published quizzes</p>
+                </div>
+              </div>
+              <div class="bar-chart" id="res-quiz-chart"></div>
+            </div>
+          </div>
+          <div class="card card-flush">
+            <div class="card-header">
+              <h2 class="card-title">Student Performance Table</h2>
+              <div style="display:flex;gap:8px;">
+                <button type="button" class="btn btn-outline btn-sm" id="res-export-excel-btn">Export Excel</button>
+                <button type="button" class="btn btn-primary btn-sm" id="res-export-pdf-btn">Download PDF</button>
+              </div>
+            </div>
+            <div class="toolbar">
+              <input type="text" id="res-search" class="form-control" placeholder="Search Student ID or Name..." />
+              <select id="res-quiz-filter" class="form-control"><option value="">All Quizzes</option></select>
+              <select id="res-dept-filter" class="form-control"><option value="">All Departments</option></select>
+              <select id="res-year-filter" class="form-control"><option value="">All Years</option></select>
+              <select id="res-sec-filter" class="form-control"><option value="">All Sections</option></select>
+              <button type="button" class="btn btn-outline btn-sm" id="res-filter-btn">Filter</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Student</th><th>Dept / Yr / Sec</th><th>Quiz</th><th>Score</th><th>%</th><th>Status</th><th>Completed</th><th>Action</th></tr>
+                </thead>
+                <tbody id="admin-results-tbody"></tbody>
+              </table>
+            </div>
+            <div class="pagination-bar" id="results-pagination"></div>
+          </div>
+        </section>
+
+        <!-- 8. REPORTS -->
+        <section id="sec-reports" class="section-view">
+          <div class="section-intro">
+            <div>
+              <h2>Reports &amp; Exports</h2>
+              <p>Download formatted PDF summaries and Excel spreadsheets for academic records and audits.</p>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="card">
+              <div class="kpi-icon tone-green" style="margin-bottom:14px;" data-ico="file"></div>
+              <h3 class="card-title" style="margin-bottom:6px;">Quiz Results (Excel)</h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px;line-height:1.55;">Full student scores, correct/incorrect counts, marks breakdown, percentages, and completion timestamps.</p>
+              <button type="button" class="btn btn-success" id="rep-results-excel">Download XLSX</button>
+            </div>
+            <div class="card">
+              <div class="kpi-icon tone-blue" style="margin-bottom:14px;" data-ico="file"></div>
+              <h3 class="card-title" style="margin-bottom:6px;">Quiz Results (PDF)</h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px;line-height:1.55;">Print-ready landscape PDF summary formatted for department chairs and faculty review boards.</p>
+              <button type="button" class="btn btn-primary" id="rep-results-pdf">Download PDF</button>
+            </div>
+            <div class="card">
+              <div class="kpi-icon tone-gold" style="margin-bottom:14px;" data-ico="download"></div>
+              <h3 class="card-title" style="margin-bottom:6px;">Rosters &amp; Question Bank</h3>
+              <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:18px;line-height:1.55;">Export complete student directory or approved Question Bank spreadsheets for secure archiving.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-outline btn-sm" id="rep-students-excel">Students XLSX</button>
+                <button type="button" class="btn btn-outline btn-sm" id="rep-questions-excel">Questions XLSX</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 9. SETTINGS -->
+        <section id="sec-settings" class="section-view">
+          <div class="grid-2">
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:16px;">Portal Configuration</h2>
+              <form id="settings-form">
+                <div class="form-group">
+                  <label>Institution / Portal Name</label>
+                  <input id="set-institution" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label>Default Quiz Instructions</label>
+                  <textarea id="set-instructions" class="form-control"></textarea>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label>Default Pass Percentage (%)</label>
+                    <input id="set-pass-pct" type="number" min="0" max="100" class="form-control" />
+                  </div>
+                  <div class="form-group">
+                    <label>Default AI Language</label>
+                    <input id="set-ai-lang" class="form-control" />
+                  </div>
+                </div>
+                <hr style="border:none;border-top:1px solid var(--border);margin:20px 0;" />
+                <h3 style="font-size:0.96rem;margin-bottom:12px;color:var(--midnight);">Change Admin Password (Optional)</h3>
+                <div class="form-row">
+                  <div class="form-group"><label>Current Password</label><input id="set-pw-curr" type="password" class="form-control" /></div>
+                  <div class="form-group"><label>New Password (min 8 chars)</label><input id="set-pw-new" type="password" class="form-control" /></div>
+                </div>
+                <button type="submit" class="btn btn-primary">Save Settings</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2 class="card-title" style="margin-bottom:16px;">Infrastructure Status</h2>
+              <div id="sys-info-box" style="display:flex;flex-direction:column;gap:12px;font-size:0.88rem;"></div>
+              <div class="auth-notice" style="margin-top:20px;">
+                <span>API keys (Gemini / OpenAI) and Aiven Cloud MySQL credentials are stored strictly in backend environment variables (<code>backend/.env</code>) and never exposed to browsers.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <!-- Add / Edit Student Modal -->
+  <div id="student-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title" id="student-modal-title">Create Student Account</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('student-modal')">&times;</button>
+      </div>
+      <form id="student-form">
+        <input type="hidden" id="stu-edit-id" />
+        <div class="form-row">
+          <div class="form-group"><label>Full Name *</label><input id="stu-name" class="form-control" required /></div>
+          <div class="form-group"><label>Register Number *</label><input id="stu-reg" class="form-control" required /></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label>Department *</label><input id="stu-dept" class="form-control" placeholder="e.g., CSE" required /></div>
+          <div class="form-group"><label>Year *</label><input id="stu-year" class="form-control" placeholder="e.g., 2026" required /></div>
+          <div class="form-group"><label>Section *</label><input id="stu-sec" class="form-control" placeholder="e.g., A" required /></div>
+        </div>
+        <div class="form-group"><label>Email (optional)</label><input id="stu-email" type="email" class="form-control" /></div>
+        <div id="stu-cred-fields" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;">
+          <div class="form-row">
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Student ID / Username</label>
+              <input id="stu-sid" class="form-control" placeholder="Auto-generated if blank" />
+            </div>
+            <div class="form-group" style="margin-bottom:8px;">
+              <label>Initial Password</label>
+              <input id="stu-pw" class="form-control" placeholder="Auto-generated if blank" />
+            </div>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="gen-creds-btn">Generate ID &amp; Strong Password</button>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('student-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="save-student-btn">Save Student</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Reset Student Password Modal -->
+  <div id="reset-pw-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="card-title">Reset Student Password</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('reset-pw-modal')">&times;</button>
+      </div>
+      <form id="reset-pw-form">
+        <input type="hidden" id="reset-pw-stu-id" />
+        <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:14px;">
+          Reset password for <strong id="reset-pw-stu-code"></strong>. Leave blank to auto-generate a secure password.
+        </p>
+        <div class="form-group">
+          <label>Custom New Password (optional, min 6 chars)</label>
+          <input id="reset-pw-input" type="text" class="form-control" placeholder="Leave blank for random strong password" minlength="6" />
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('reset-pw-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Reset Password</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Credentials Display Modal -->
+  <div id="cred-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 class="card-title" id="cred-modal-title">Student Login Credentials</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('cred-modal')">&times;</button>
+      </div>
+      <div class="cred-box" id="cred-modal-body"></div>
+      <p style="font-size:0.82rem;color:var(--text-muted);margin-top:12px;">
+        Share these credentials securely with the student. Passwords are stored hashed (<code>bcrypt</code>) and cannot be retrieved again.
+      </p>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="copy-cred-btn">Copy Credentials</button>
+        <button type="button" class="btn btn-primary" onclick="closeModal('cred-modal')">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Import Students Modal -->
+  <div id="import-students-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title">Bulk Import Students (CSV / Excel)</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('import-students-modal')">&times;</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;line-height:1.5;">
+        Required columns: <code>full_name, register_number, department, year, section</code><br/>
+        Optional columns: <code>email, student_id, password</code> (missing values auto-generated).
+      </p>
+      <form id="import-students-form">
+        <div class="form-group"><input type="file" id="import-students-file" accept=".csv,.xlsx" class="form-control" required /></div>
+        <div id="import-students-result" style="font-size:0.86rem;"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('import-students-modal')">Close</button>
+          <button type="submit" class="btn btn-primary">Upload &amp; Import</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Question Modal -->
+  <div id="question-modal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title" id="question-modal-title">Add Question</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('question-modal')">&times;</button>
+      </div>
+      <form id="question-form">
+        <input type="hidden" id="q-edit-id" />
+        <div class="form-row-3">
+          <div class="form-group"><label>Subject *</label><input id="q-subject" class="form-control" required /></div>
+          <div class="form-group"><label>Unit</label><input id="q-unit" class="form-control" placeholder="Unit 1" /></div>
+          <div class="form-group"><label>Topic</label><input id="q-topic" class="form-control" placeholder="Topic name" /></div>
+        </div>
+        <div class="form-group"><label>Question Text *</label><textarea id="q-text" class="form-control" required></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Option A *</label><input id="q-opt-a" class="form-control" required /></div>
+          <div class="form-group"><label>Option B *</label><input id="q-opt-b" class="form-control" required /></div>
+          <div class="form-group"><label>Option C *</label><input id="q-opt-c" class="form-control" required /></div>
+          <div class="form-group"><label>Option D *</label><input id="q-opt-d" class="form-control" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Correct Answer *</label>
+            <select id="q-correct" class="form-control"><option value="A">A</option><option value="B">B</option><option value="C">C</option><option value="D">D</option></select>
+          </div>
+          <div class="form-group">
+            <label>Difficulty *</label>
+            <select id="q-difficulty" class="form-control"><option value="Easy">Easy</option><option value="Medium" selected>Medium</option><option value="Hard">Hard</option></select>
+          </div>
+        </div>
+        <div class="form-group"><label>Explanation</label><textarea id="q-explanation" class="form-control"></textarea></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('question-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Question</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Import Questions Modal -->
+  <div id="import-questions-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 class="card-title">Import Questions (CSV / Excel)</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('import-questions-modal')">&times;</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:14px;">
+        Columns: <code>subject, unit, topic, difficulty, question, option_a, option_b, option_c, option_d, correct_answer, explanation</code>.
+      </p>
+      <form id="import-questions-form">
+        <div class="form-group"><input type="file" id="import-questions-file" accept=".csv,.xlsx" class="form-control" required /></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('import-questions-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Upload &amp; Import</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Edit AI Draft Modal -->
+  <div id="draft-edit-modal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title">Edit AI Draft Question</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('draft-edit-modal')">&times;</button>
+      </div>
+      <form id="draft-edit-form">
+        <input type="hidden" id="dr-id" />
+        <div class="form-group"><label>Question</label><textarea id="dr-text" class="form-control" required></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>Option A</label><input id="dr-a" class="form-control" required /></div>
+          <div class="form-group"><label>Option B</label><input id="dr-b" class="form-control" required /></div>
+          <div class="form-group"><label>Option C</label><input id="dr-c" class="form-control" required /></div>
+          <div class="form-group"><label>Option D</label><input id="dr-d" class="form-control" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Correct Answer</label><select id="dr-correct" class="form-control"><option>A</option><option>B</option><option>C</option><option>D</option></select></div>
+          <div class="form-group"><label>Difficulty</label><select id="dr-diff" class="form-control"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+        </div>
+        <div class="form-group"><label>Explanation</label><textarea id="dr-exp" class="form-control"></textarea></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('draft-edit-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Draft</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Create Quiz Modal -->
+  <div id="quiz-modal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title" id="quiz-modal-title">Create New Quiz</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('quiz-modal')">&times;</button>
+      </div>
+      <form id="quiz-form">
+        <input type="hidden" id="qz-edit-id" />
+        <div class="form-row">
+          <div class="form-group"><label>Quiz Title *</label><input id="qz-title" class="form-control" required /></div>
+          <div class="form-group"><label>Subject *</label><select id="qz-subject" class="form-control" required></select></div>
+        </div>
+        <div class="form-group"><label>Description</label><input id="qz-desc" class="form-control" /></div>
+        <div class="form-row-4">
+          <div class="form-group"><label>Questions / Student *</label><input id="qz-total-q" type="number" min="1" value="5" class="form-control" required /></div>
+          <div class="form-group"><label>Duration (mins) *</label><input id="qz-duration" type="number" min="1" value="15" class="form-control" required /></div>
+          <div class="form-group"><label>Max Marks *</label><input id="qz-marks" type="number" min="1" step="0.5" value="10" class="form-control" required /></div>
+          <div class="form-group"><label>Negative Marks</label><input id="qz-neg" type="number" min="0" step="0.25" value="0" class="form-control" /></div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group"><label>Pass %</label><input id="qz-pass" type="number" min="0" max="100" value="40" class="form-control" /></div>
+          <div class="form-group"><label>Available From (optional)</label><input id="qz-from" type="datetime-local" class="form-control" /></div>
+          <div class="form-group"><label>Available Until (optional)</label><input id="qz-until" type="datetime-local" class="form-control" /></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;padding:12px;background:var(--surface-alt);border-radius:var(--radius-sm);border:1px solid var(--border);">
+          <label class="checkbox-label"><input type="checkbox" id="qz-published" checked /> Publish Now</label>
+          <label class="checkbox-label"><input type="checkbox" id="qz-rand-q" checked /> Randomize Questions</label>
+          <label class="checkbox-label"><input type="checkbox" id="qz-rand-o" checked /> Randomize Options</label>
+          <label class="checkbox-label"><input type="checkbox" id="qz-review" checked /> Allow Review &amp; PDF</label>
+          <label class="checkbox-label"><input type="checkbox" id="qz-retake" /> Allow Retakes</label>
+        </div>
+        <div class="form-group">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <label>Approved Question Pool * (<span id="qz-selected-count">0</span> selected)</label>
+            <button type="button" class="btn btn-outline btn-sm" id="qz-select-all-btn">Toggle All</button>
+          </div>
+          <div class="select-pool-box" id="qz-question-pool"></div>
+          <div class="form-hint">Tip: Select more questions than "Questions / Student" to maximize unique combinations across students.</div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('quiz-modal')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Quiz</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Result Review Modal -->
+  <div id="review-modal" class="modal-backdrop">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <h3 class="card-title">Student Result Review</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('review-modal')">&times;</button>
+      </div>
+      <div id="review-modal-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="review-modal-pdf-btn">Download PDF</button>
+        <button type="button" class="btn btn-outline" onclick="closeModal('review-modal')">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/admin-dashboard.js?v=2"></script>
+</body>
+</html>

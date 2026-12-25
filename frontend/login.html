@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Login — Smart AI Quiz</title>
+  <link rel="stylesheet" href="css/styles.css?v=2" />
+  <style>
+    /* =====================================================================
+       Minimal SaaS Login Redesign — Scoped ONLY to login.html
+       Palette: Primary #312E81 | Secondary #4F46E5 | BG #FFFFFF
+                Input Border #E5E7EB | Main #111827 | Secondary #6B7280
+                Accent #A5B4FC | Pastels #FFF0F0, #F3F0FF, #EEF4FF
+       ===================================================================== */
+    .saas-login-page {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100svh;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(20px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(20px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      overflow-x: hidden;
+      overflow-y: auto;
+      background:
+        radial-gradient(ellipse 55% 48% at 18% 58%, #FFF0F0 0%, transparent 72%),
+        radial-gradient(ellipse 55% 48% at 84% 52%, #FFF0F0 0%, transparent 72%),
+        radial-gradient(ellipse 60% 48% at 50% 94%, #EEF4FF 0%, transparent 74%),
+        radial-gradient(ellipse 48% 42% at 32% 78%, #F3F0FF 0%, transparent 72%),
+        linear-gradient(180deg, #FFFFFF 0%, #FFFFFF 28%, #FDF7F9 56%, #F3F0FF 82%, #EEF4FF 100%);
+    }
+
+    /* Subtle blurred pastel glows behind the card */
+    .saas-bg-glows {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .saas-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(78px);
+      opacity: 0.72;
+    }
+    .saas-glow-blush-l {
+      width: 440px;
+      height: 360px;
+      top: 30%;
+      left: -80px;
+      background: #FFF0F0;
+    }
+    .saas-glow-blush-r {
+      width: 440px;
+      height: 360px;
+      top: 26%;
+      right: -80px;
+      background: #FFF0F0;
+    }
+    .saas-glow-lavender {
+      width: 480px;
+      height: 340px;
+      bottom: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #F3F0FF;
+      opacity: 0.85;
+    }
+    .saas-glow-blue {
+      width: 380px;
+      height: 260px;
+      bottom: -40px;
+      right: 14%;
+      background: #EEF4FF;
+      opacity: 0.9;
+    }
+
+    /* Ultra-subtle top dot texture fade (inspired by reference) */
+    .saas-top-dots {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 150px;
+      background-image: radial-gradient(rgba(49, 46, 129, 0.08) 1.1px, transparent 1.1px);
+      background-size: 20px 20px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.55) 0%, transparent 100%);
+    }
+
+    /* Centered Minimal White Card */
+    .saas-login-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      background: #FFFFFF;
+      border: 1px solid #ECEEF3;
+      border-radius: 16px;
+      padding: clamp(26px, 4.5vw, 36px) clamp(20px, 4.5vw, 34px) clamp(22px, 3.5vw, 28px);
+      box-shadow:
+        0 20px 48px rgba(49, 46, 129, 0.07),
+        0 4px 14px rgba(17, 24, 39, 0.035);
+    }
+
+    /* Top Branding inside Card with Soft Halo */
+    .saas-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: clamp(16px, 2.8vw, 22px);
+    }
+    .saas-logo-halo {
+      width: clamp(58px, 8vw, 68px);
+      height: clamp(58px, 8vw, 68px);
+      border-radius: 50%;
+      background: linear-gradient(180deg, #F5F7FF 0%, #FFFFFF 100%);
+      border: 1px solid #EEF2FF;
+      box-shadow: 0 6px 20px rgba(49, 46, 129, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .saas-logo-halo img {
+      width: clamp(36px, 5vw, 42px);
+      height: clamp(36px, 5vw, 42px);
+      border-radius: 11px;
+    }
+    .saas-brand-title {
+      font-family: var(--font-display);
+      font-size: clamp(0.98rem, 1.8vw, 1.05rem);
+      font-weight: 800;
+      color: #111827;
+      letter-spacing: -0.01em;
+      line-height: 1.25;
+    }
+    .saas-brand-sub {
+      font-size: clamp(0.68rem, 1.2vw, 0.72rem);
+      font-weight: 600;
+      color: #4F46E5;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    /* Heading */
+    .saas-heading {
+      text-align: center;
+      margin-bottom: clamp(18px, 3vw, 24px);
+    }
+    .saas-heading h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.32rem, 2.8vw, 1.54rem);
+      font-weight: 700;
+      color: #111827;
+      letter-spacing: -0.02em;
+      margin: 0 0 6px;
+    }
+    .saas-heading p {
+      font-size: clamp(0.84rem, 1.5vw, 0.89rem);
+      color: #6B7280;
+      margin: 0;
+    }
+
+    /* Minimal Clean Inputs with Leading Icons */
+    .saas-field {
+      margin-bottom: 16px;
+    }
+    .saas-field label {
+      display: block;
+      font-size: 0.81rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+    .saas-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .saas-lead-ico {
+      position: absolute;
+      left: 12px;
+      color: #9CA3AF;
+      display: inline-flex;
+      pointer-events: none;
+    }
+    .saas-input {
+      width: 100%;
+      height: 43px;
+      padding: 0 14px 0 38px;
+      border: 1px solid #E5E7EB;
+      border-radius: 9px;
+      background: #FFFFFF;
+      color: #111827;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      transition: border-color 140ms ease, box-shadow 140ms ease;
+    }
+    .saas-input.has-trail {
+      padding-right: 40px;
+    }
+    .saas-input::placeholder {
+      color: #9CA3AF;
+    }
+    .saas-input:hover {
+      border-color: #D1D5DB;
+    }
+    .saas-input:focus {
+      outline: none;
+      border-color: #4F46E5;
+      box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.42);
+    }
+    .saas-eye-btn {
+      position: absolute;
+      right: 9px;
+      background: none;
+      border: none;
+      color: #9CA3AF;
+      cursor: pointer;
+      padding: 5px;
+      border-radius: 6px;
+      display: inline-flex;
+      transition: color 140ms ease, background 140ms ease;
+    }
+    .saas-eye-btn:hover {
+      color: #312E81;
+      background: #F5F7FF;
+    }
+
+    /* Remember Me & Forgot Password Row */
+    .saas-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 4px 0 20px;
+      flex-wrap: wrap;
+    }
+    .saas-remember {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.82rem;
+      color: #6B7280;
+      cursor: pointer;
+      user-select: none;
+    }
+    .saas-remember input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: #312E81;
+      cursor: pointer;
+      margin: 0;
+    }
+    .saas-forgot {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: #312E81;
+      cursor: pointer;
+      transition: color 140ms ease;
+    }
+    .saas-forgot:hover {
+      color: #4F46E5;
+      text-decoration: underline;
+    }
+
+    /* Primary Indigo Login Button */
+    .saas-login-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 16px;
+      border: none;
+      border-radius: 9px;
+      background: #312E81;
+      color: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: clamp(0.9rem, 1.6vw, 0.94rem);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 2px 6px rgba(49, 46, 129, 0.22);
+      transition: background 150ms ease, box-shadow 150ms ease, transform 80ms ease;
+    }
+    .saas-login-btn:hover:not(:disabled) {
+      background: #4F46E5;
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.26);
+    }
+    .saas-login-btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+    .saas-login-btn:focus-visible {
+      outline: 3px solid rgba(165, 180, 252, 0.65);
+      outline-offset: 2px;
+    }
+    .saas-login-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* Subtle Footer inside Card */
+    .saas-card-footer {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #F3F4F6;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #6B7280;
+      letter-spacing: 0.01em;
+    }
+    .saas-back-link {
+      position: relative;
+      z-index: 2;
+      margin-top: 16px;
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      color: #6B7280;
+      text-decoration: none;
+      touch-action: manipulation;
+      transition: color 140ms ease;
+    }
+    .saas-back-link:hover {
+      color: #312E81;
+    }
+
+    /* Large Desktops (1440px+) */
+    @media (min-width: 1440px) {
+      .saas-login-card {
+        max-width: 440px;
+        padding: 40px 38px 32px;
+      }
+      .saas-input { height: 46px; }
+      .saas-login-btn { min-height: 48px; }
+    }
+
+    /* Tablets (641px – 1024px) */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .saas-login-page { padding: 32px 24px; }
+      .saas-login-card { max-width: 430px; }
+      .saas-glow-blush-l, .saas-glow-blush-r { width: 340px; height: 280px; }
+      .saas-glow-lavender { width: 400px; height: 280px; }
+    }
+
+    /* Mobile Portrait & Phablets (<= 640px) */
+    @media (max-width: 640px) {
+      .saas-login-page {
+        padding:
+          max(16px, env(safe-area-inset-top))
+          max(16px, env(safe-area-inset-right))
+          max(16px, env(safe-area-inset-bottom))
+          max(16px, env(safe-area-inset-left));
+      }
+      .saas-login-card {
+        max-width: 100%;
+        border-radius: 14px;
+        padding: 28px 20px 22px;
+      }
+      .saas-input {
+        height: 46px;
+        font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      }
+      .saas-eye-btn {
+        right: 6px;
+        min-width: 36px;
+        min-height: 36px;
+        align-items: center;
+        justify-content: center;
+      }
+      .saas-meta-row {
+        margin: 6px 0 20px;
+        gap: 10px;
+      }
+      .saas-remember, .saas-forgot {
+        font-size: 0.85rem;
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+      }
+      .saas-remember input[type="checkbox"] {
+        width: 17px;
+        height: 17px;
+      }
+      .saas-login-btn {
+        min-height: 48px;
+        font-size: 0.95rem;
+      }
+      .saas-glow-blush-l, .saas-glow-blush-r { width: 260px; height: 220px; filter: blur(60px); }
+      .saas-glow-lavender { width: 320px; height: 220px; filter: blur(60px); }
+      .saas-glow-blue { width: 240px; height: 180px; filter: blur(56px); }
+      .saas-top-dots { height: 110px; }
+      #forgot-pw-modal .modal {
+        padding: 20px 18px;
+        border-radius: 14px;
+      }
+    }
+
+    /* Compact Mobile Phones (<= 380px) */
+    @media (max-width: 380px) {
+      .saas-login-card { padding: 24px 16px 20px; }
+      .saas-logo-halo { width: 54px; height: 54px; margin-bottom: 10px; }
+      .saas-logo-halo img { width: 34px; height: 34px; }
+      .saas-heading h1 { font-size: 1.28rem; }
+      .saas-heading p { font-size: 0.82rem; }
+      .saas-meta-row { gap: 6px 12px; }
+      .saas-card-footer { margin-top: 18px; padding-top: 14px; }
+    }
+
+    /* Short Landscape Viewports (Phones rotated horizontally / compact netbooks) */
+    @media (max-height: 540px) and (orientation: landscape) {
+      .saas-login-page {
+        justify-content: flex-start;
+        padding-top: max(14px, env(safe-area-inset-top));
+        padding-bottom: max(14px, env(safe-area-inset-bottom));
+      }
+      .saas-login-card {
+        max-width: 440px;
+        padding: 20px 26px 18px;
+      }
+      .saas-brand {
+        flex-direction: row;
+        justify-content: center;
+        text-align: left;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+      .saas-logo-halo { width: 44px; height: 44px; margin-bottom: 0; }
+      .saas-logo-halo img { width: 28px; height: 28px; }
+      .saas-heading { margin-bottom: 14px; }
+      .saas-heading h1 { font-size: 1.25rem; margin-bottom: 2px; }
+      .saas-field { margin-bottom: 11px; }
+      .saas-input { height: 40px; }
+      .saas-meta-row { margin: 2px 0 14px; }
+      .saas-login-btn { min-height: 42px; }
+      .saas-card-footer { margin-top: 14px; padding-top: 10px; }
+      .saas-back-link { margin-top: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="saas-login-page">
+    <!-- Soft Pastel Gradient Background Layer -->
+    <div class="saas-bg-glows" aria-hidden="true">
+      <div class="saas-top-dots"></div>
+      <div class="saas-glow saas-glow-blush-l"></div>
+      <div class="saas-glow saas-glow-blush-r"></div>
+      <div class="saas-glow saas-glow-lavender"></div>
+      <div class="saas-glow saas-glow-blue"></div>
+    </div>
+
+    <!-- Centered White Login Card -->
+    <div class="saas-login-card">
+      <div class="saas-brand">
+        <div class="saas-logo-halo">
+          <img src="assets/logo.svg" alt="Smart AI Quiz" />
+        </div>
+        <div class="saas-brand-title">Smart AI Quiz</div>
+        <div class="saas-brand-sub">Academic Portal</div>
+      </div>
+
+      <div class="saas-heading">
+        <h1>Welcome Back</h1>
+        <p>Enter your details to login.</p>
+      </div>
+
+      <div id="login-alert" class="alert"></div>
+
+      <form id="common-login-form" autocomplete="off">
+        <div class="saas-field">
+          <label for="identifier">User ID / Username</label>
+          <div class="saas-input-wrap">
+            <span class="saas-lead-ico" id="id-lead-ico"></span>
+            <input id="identifier" name="quiz_login_id" type="text" class="saas-input" placeholder="Enter your ID or username" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" readonly required />
+          </div>
+        </div>
+
+        <div class="saas-field">
+          <label for="password">Password</label>
+          <div class="saas-input-wrap">
+            <span class="saas-lead-ico" id="pw-lead-ico"></span>
+            <input id="password" name="quiz_login_key" type="password" class="saas-input has-trail" placeholder="Enter your password" value="" autocomplete="new-password" readonly required />
+            <button type="button" class="saas-eye-btn" id="toggle-pw-btn" aria-label="Show password"></button>
+          </div>
+        </div>
+
+        <div class="saas-meta-row">
+          <label class="saas-remember">
+            <input type="checkbox" id="remember-me" />
+            Remember Me
+          </label>
+          <button type="button" class="saas-forgot" id="forgot-pw-btn">
+            Forgot Password?
+          </button>
+        </div>
+
+        <button type="submit" id="login-btn" class="saas-login-btn">
+          Login
+        </button>
+      </form>
+
+      <div id="active-session-bar" style="display:none;margin-top:14px;text-align:center;">
+        <a href="#" id="return-dashboard-link" class="btn btn-outline btn-sm" style="width:100%;">Return to Your Dashboard</a>
+      </div>
+
+      <div class="saas-card-footer">
+        Secure Access &middot; Smart AI Quiz
+      </div>
+    </div>
+
+    <a href="index.html" class="saas-back-link">&larr; Back to Home</a>
+  </main>
+
+  <!-- Forgot Password Guidance Modal -->
+  <div id="forgot-pw-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 class="card-title">Password Reset Assistance</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('forgot-pw-modal')">&times;</button>
+      </div>
+      <div style="font-size:0.9rem;color:var(--slate);line-height:1.6;">
+        <p style="margin-bottom:10px;">For account security, self-service password reset is not enabled on this portal:</p>
+        <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
+          <li><strong>Students:</strong> Contact your department administrator to generate a new password from Student Management.</li>
+          <li><strong>Administrators:</strong> Ask your system owner to update your password in the database or environment setup.</li>
+        </ul>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" onclick="closeModal('forgot-pw-modal')">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script>
+    const loginForm = document.getElementById("common-login-form");
+    const idInput = document.getElementById("identifier");
+    const pwInput = document.getElementById("password");
+    const toggleBtn = document.getElementById("toggle-pw-btn");
+
+    // Subtle leading icons matching minimal SaaS design
+    document.getElementById("id-lead-ico").innerHTML =
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>';
+    document.getElementById("pw-lead-ico").innerHTML = icon("lock", 15);
+
+    // Unlock inputs only on manual user interaction to block aggressive browser autofill
+    function unlockInput(el) {
+      if (el.hasAttribute("readonly")) el.removeAttribute("readonly");
+    }
+    [idInput, pwInput].forEach((el) => {
+      el.addEventListener("pointerdown", () => unlockInput(el));
+      el.addEventListener("focus", () => unlockInput(el));
+      el.addEventListener("keydown", () => unlockInput(el));
+    });
+
+    // Ensure fields are always completely empty and password hidden on load / Back navigation
+    function clearLoginFields() {
+      loginForm.reset();
+      idInput.value = "";
+      pwInput.value = "";
+      pwInput.type = "password";
+      toggleBtn.setAttribute("aria-label", "Show password");
+      toggleBtn.innerHTML = icon("eye", 17);
+      document.getElementById("remember-me").checked = false;
+    }
+    clearLoginFields();
+    window.addEventListener("pageshow", () => {
+      clearLoginFields();
+      idInput.setAttribute("readonly", "");
+      pwInput.setAttribute("readonly", "");
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      const show = pwInput.type === "password";
+      pwInput.type = show ? "text" : "password";
+      toggleBtn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      toggleBtn.innerHTML = icon(show ? "eyeOff" : "eye", 17);
+    });
+
+    document.getElementById("forgot-pw-btn").addEventListener("click", () => openModal("forgot-pw-modal"));
+
+    const params = new URLSearchParams(window.location.search);
+    const errorParam = params.get("error");
+    const expiredParam = params.get("expired");
+
+    if (errorParam === "access_denied") {
+      setAlert("login-alert", "Access denied. You do not have permission to view that page.", "danger");
+    } else if (expiredParam === "1") {
+      setAlert("login-alert", "Your session has expired. Please log in again.", "warning");
+    }
+    // No automatic login or automatic dashboard redirection on page open.
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      setAlert("login-alert", "");
+      const btn = document.getElementById("login-btn");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Signing in...';
+
+      const identifier = idInput.value.trim();
+      const password = pwInput.value;
+      const rememberMe = document.getElementById("remember-me").checked;
+
+      try {
+        const res = await apiRequest("/api/auth/login", {
+          method: "POST",
+          body: {
+            identifier,
+            password,
+            remember_me: rememberMe,
+          },
+        });
+        Auth.setSession(res.role, res.access_token, res.user, rememberMe);
+        if (res.role === "admin") {
+          window.location.href = "admin-dashboard.html?v=2";
+        } else if (res.role === "student") {
+          window.location.href = "student-dashboard.html?v=2";
+        } else {
+          throw new Error("Unrecognized account role returned by server.");
+        }
+      } catch (err) {
+        setAlert("login-alert", err.message, "danger");
+        btn.disabled = false;
+        btn.textContent = "Login";
+      }
+    });
+  </script>
+</body>
+</html>

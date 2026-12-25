@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Dashboard — Smart AI Quiz</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Student Top Navbar -->
+  <header class="student-topbar">
+    <a href="student-dashboard.html" class="brand" style="color:var(--midnight);">
+      <img src="assets/logo.svg" alt="Smart AI Quiz" />
+      <span>
+        Smart AI Quiz
+        <span class="brand-sub">Student Assessment Portal</span>
+      </span>
+    </a>
+
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button type="button" class="btn btn-outline btn-sm" id="refresh-dash-btn">Refresh</button>
+      <div class="dropdown-wrap">
+        <button type="button" class="profile-trigger" id="stu-profile-toggle">
+          <span class="avatar student" id="top-student-avatar">ST</span>
+          <span class="profile-name" id="top-student-label">Student</span>
+          <span id="top-profile-caret"></span>
+        </button>
+        <div class="dropdown-menu" id="stu-profile-menu">
+          <div style="padding:8px 12px;">
+            <strong style="display:block;font-size:0.86rem;" id="dd-stu-name">Student</strong>
+            <span style="font-size:0.75rem;color:var(--text-light);" id="dd-stu-id">ID</span>
+          </div>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item" onclick="document.getElementById('results-section').scrollIntoView({behavior:'smooth'});document.getElementById('stu-profile-menu').classList.remove('open');"><span data-ico="award"></span> My Results</button>
+          <button type="button" class="dropdown-item" onclick="document.getElementById('instructions-section').scrollIntoView({behavior:'smooth'});document.getElementById('stu-profile-menu').classList.remove('open');"><span data-ico="info"></span> Instructions</button>
+          <div class="dropdown-divider"></div>
+          <button type="button" class="dropdown-item danger" id="student-logout-btn"><span data-ico="logout"></span> Sign Out</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Personalized Welcome Banner -->
+    <section class="welcome-banner">
+      <div class="welcome-left">
+        <div class="avatar lg" id="hero-avatar">ST</div>
+        <div>
+          <h1 id="welcome-title">Welcome back!</h1>
+          <div class="welcome-chips" id="welcome-meta">
+            <span class="welcome-chip">Loading profile...</span>
+          </div>
+        </div>
+      </div>
+      <div class="welcome-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('available-section').scrollIntoView({behavior:'smooth'});">View Quizzes</button>
+        <button type="button" class="btn banner-ghost-btn btn-sm" onclick="document.getElementById('results-section').scrollIntoView({behavior:'smooth'});">Result History</button>
+      </div>
+    </section>
+
+    <div id="dash-alert" class="alert"></div>
+
+    <!-- Performance Overview KPI Strip -->
+    <section class="kpi-grid" id="student-kpis"></section>
+
+    <!-- Available Quizzes -->
+    <section id="available-section" style="margin-bottom:30px;">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:1.18rem;color:var(--midnight);">Available Quizzes</h2>
+          <p class="card-subtitle">Start any open quiz below or resume an attempt in progress.</p>
+        </div>
+        <span class="badge badge-success" id="avail-count">0</span>
+      </div>
+      <div id="available-quizzes" class="quiz-card-grid"></div>
+    </section>
+
+    <!-- Upcoming Quizzes -->
+    <section id="upcoming-section" style="margin-bottom:30px;display:none;">
+      <div class="card-header" style="margin-bottom:14px;">
+        <div>
+          <h2 style="font-size:1.18rem;color:var(--midnight);">Upcoming Quizzes</h2>
+          <p class="card-subtitle">Scheduled assessments opening soon.</p>
+        </div>
+        <span class="badge badge-info" id="upcoming-count">0</span>
+      </div>
+      <div id="upcoming-quizzes" class="quiz-card-grid"></div>
+    </section>
+
+    <!-- Completed Quizzes & Results History -->
+    <section class="card card-flush" id="results-section" style="margin-bottom:28px;">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Completed Quizzes &amp; Previous Results</h2>
+          <p class="card-subtitle">Your submitted scores, pass/fail status, review pages, and PDF downloads.</p>
+        </div>
+        <span class="badge badge-neutral" id="results-count">0</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Quiz Title</th>
+              <th>Marks</th>
+              <th>Correct</th>
+              <th>Percentage</th>
+              <th>Status</th>
+              <th>Completed At</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="results-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Recent Activity + Quiz Instructions Grid -->
+    <div class="grid-2" id="instructions-section">
+      <section class="card">
+        <div class="card-header" style="margin-bottom:14px;">
+          <h2 class="card-title">Recent Quiz Activity</h2>
+          <span class="badge badge-gold">Latest</span>
+        </div>
+        <div class="schedule-list" id="student-recent-activity"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header" style="margin-bottom:14px;">
+          <h2 class="card-title">Quiz Instructions</h2>
+          <span class="badge badge-neutral">Important</span>
+        </div>
+        <div class="instructions-grid" style="grid-template-columns:1fr;">
+          <div class="inst-item"><span class="inst-ico" data-ico="clock"></span><span>Your individual countdown timer starts <strong>only when you click Start Quiz</strong> and cannot be paused or extended.</span></div>
+          <div class="inst-item"><span class="inst-ico" data-ico="shuffle"></span><span>Questions and answer options are uniquely randomized per attempt and remain fixed if you refresh the page.</span></div>
+          <div class="inst-item"><span class="inst-ico" data-ico="checkCircle"></span><span>Every selection auto-saves to the server. When time reaches <strong>00:00</strong>, your quiz submits automatically.</span></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Start Quiz Instructions Modal -->
+  <div id="start-quiz-modal" class="modal-backdrop">
+    <div class="modal" style="max-width:540px;">
+      <div class="modal-header">
+        <h3 class="card-title" id="modal-quiz-title">Quiz Instructions</h3>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('start-quiz-modal')">&times;</button>
+      </div>
+      <div id="modal-quiz-body" style="font-size:0.9rem;color:var(--text-secondary);display:flex;flex-direction:column;gap:12px;"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="closeModal('start-quiz-modal')">Cancel</button>
+        <button type="button" class="btn btn-student" id="confirm-start-btn">Start Quiz Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/icons.js?v=2"></script>
+  <script src="js/api.js?v=2"></script>
+  <script src="js/ui.js?v=2"></script>
+  <script src="js/components.js?v=2"></script>
+  <script src="js/student-dashboard.js?v=2"></script>
+</body>
+</html>

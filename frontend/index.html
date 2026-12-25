@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart AI Quiz — Academic Assessment Platform</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="hero-page">
+  <div class="hero-nav-wrap">
+    <header class="hero-nav">
+      <a href="index.html" class="brand">
+        <img src="assets/logo.svg" alt="Smart AI Quiz Logo" />
+        <span>
+          Smart AI Quiz
+          <span class="brand-sub">Academic Assessment Suite</span>
+        </span>
+      </a>
+      <div style="display:flex;gap:10px;align-items:center;">
+        <a href="login.html" class="btn btn-primary btn-sm" id="nav-login-btn">Login</a>
+      </div>
+    </header>
+  </div>
+
+  <main class="hero-main">
+    <div class="hero-pill" id="hero-pill">
+      <span class="status-dot pulse" style="color:var(--gold);"></span>
+      AI-Powered &bull; Secure Role-Based College Quiz Platform
+    </div>
+
+    <h1 class="hero-title">
+      Modern Online Quizzes Built for <span>Academic Excellence</span>
+    </h1>
+    <p class="hero-subtitle">
+      Generate syllabus-aligned Easy, Medium, and Hard MCQs with AI, review and approve every question before publishing, deliver randomized assessments with individual server-synced timers, and export instant analytics reports.
+    </p>
+
+    <div style="margin-bottom:46px;">
+      <a href="login.html" class="btn btn-primary btn-lg" id="hero-login-btn" style="padding:14px 32px;font-size:1rem;">Sign In to Portal</a>
+      <p style="font-size:0.82rem;color:var(--text-light);margin-top:10px;">
+        Single sign-in for both Administrators and Students — your role is detected automatically.
+      </p>
+    </div>
+
+    <div class="portal-grid">
+      <div class="portal-card">
+        <div class="portal-icon admin" id="ico-admin"></div>
+        <h2>For Administrators</h2>
+        <p>
+          Provision student accounts, generate &amp; approve AI questions, organize your Question Bank, schedule quizzes, monitor live attempts, and export Excel / PDF reports.
+        </p>
+        <div class="portal-features">
+          <span class="badge badge-primary">AI Generator</span>
+          <span class="badge badge-neutral">Live Monitoring</span>
+          <span class="badge badge-neutral">Analytics &amp; PDF</span>
+        </div>
+      </div>
+
+      <div class="portal-card student">
+        <div class="portal-icon student" id="ico-student"></div>
+        <h2>For Students</h2>
+        <p>
+          Sign in with the Student ID and password issued by your administrator to attend assigned quizzes, manage your personal timer, track results, and download review PDFs.
+        </p>
+        <div class="portal-features">
+          <span class="badge badge-gold">Assigned Quizzes</span>
+          <span class="badge badge-neutral">Auto-Save Timer</span>
+          <span class="badge badge-neutral">Instant Results</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="features-strip" id="features-strip">
+      <div class="feature-item">
+        <div class="feature-ico" data-ico="shield"></div>
+        <h4>Admin-Controlled Access</h4>
+        <p>No student self-registration. Credentials are created and managed exclusively by faculty admins.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-ico" data-ico="sparkles"></div>
+        <h4>AI Question Studio</h4>
+        <p>Balanced Easy / Medium / Hard difficulty splits with mandatory admin approval before publishing.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-ico" data-ico="shuffle"></div>
+        <h4>Randomized &amp; Fair</h4>
+        <p>Unique persisted question sequences and shuffled option ordering across every attempt.</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-ico" data-ico="clock"></div>
+        <h4>Individual Timers</h4>
+        <p>Server-side countdown begins on click, survives refresh, and auto-submits cleanly on expiry.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="hero-footer">
+    Smart AI-Powered Online Quiz Application &bull; Built with FastAPI, Aiven Cloud MySQL &amp; Vanilla JS
+  </footer>
+
+  <script src="js/icons.js"></script>
+  <script>
+    document.getElementById("ico-admin").innerHTML = icon("shield", 24);
+    document.getElementById("ico-student").innerHTML = icon("graduation", 24);
+    document.getElementById("hero-login-btn").innerHTML = `Sign In to Portal ${icon("arrowRight", 17)}`;
+    document.querySelectorAll("[data-ico]").forEach((el) => {
+      el.innerHTML = icon(el.dataset.ico, 18);
+    });
+  </script>
+</body>
+</html>

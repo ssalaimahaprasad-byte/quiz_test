@@ -1,0 +1,36 @@
+"""Export all SQLAlchemy ORM models so metadata registration is automatic."""
+from app.models.entities import (
+    ActivityLog,
+    Admin,
+    AIQuestionDraft,
+    AnswerOption,
+    AppSetting,
+    Question,
+    Quiz,
+    QuizAssignment,
+    QuizAttempt,
+    QuizQuestion,
+    QuizResult,
+    Student,
+    StudentAnswer,
+    Subject,
+    Topic,
+)
+
+__all__ = [
+    "Admin",
+    "Student",
+    "Subject",
+    "Topic",
+    "Question",
+    "AnswerOption",
+    "AIQuestionDraft",
+    "Quiz",
+    "QuizQuestion",
+    "QuizAssignment",
+    "QuizAttempt",
+    "StudentAnswer",
+    "QuizResult",
+    "ActivityLog",
+    "AppSetting",
+]
