@@ -1,6 +1,7 @@
-# Production runtime dependencies for Vercel Python Serverless Function
-# (Dev/load-test tools like pytest, locust, and uvicorn[standard] live in backend/requirements.txt)
+# Production runtime dependencies (Render & Vercel)
+# (Dev/load-test tools like pytest and locust live in backend/requirements.txt)
 fastapi==0.115.6
+uvicorn[standard]==0.34.0
 sqlalchemy==2.0.36
 pymysql==1.1.1
 cryptography==44.0.0
