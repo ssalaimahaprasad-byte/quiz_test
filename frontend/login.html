@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -23,10 +24,7 @@
       align-items: center;
       justify-content: center;
       padding:
-        max(20px, env(safe-area-inset-top))
-        max(16px, env(safe-area-inset-right))
-        max(20px, env(safe-area-inset-bottom))
-        max(16px, env(safe-area-inset-left));
+        max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       overflow-x: hidden;
       overflow-y: auto;
       background:
@@ -45,12 +43,14 @@
       overflow: hidden;
       z-index: 0;
     }
+
     .saas-glow {
       position: absolute;
       border-radius: 50%;
       filter: blur(78px);
       opacity: 0.72;
     }
+
     .saas-glow-blush-l {
       width: 440px;
       height: 360px;
@@ -58,6 +58,7 @@
       left: -80px;
       background: #FFF0F0;
     }
+
     .saas-glow-blush-r {
       width: 440px;
       height: 360px;
@@ -65,6 +66,7 @@
       right: -80px;
       background: #FFF0F0;
     }
+
     .saas-glow-lavender {
       width: 480px;
       height: 340px;
@@ -74,6 +76,7 @@
       background: #F3F0FF;
       opacity: 0.85;
     }
+
     .saas-glow-blue {
       width: 380px;
       height: 260px;
@@ -119,6 +122,7 @@
       text-align: center;
       margin-bottom: clamp(16px, 2.8vw, 22px);
     }
+
     .saas-logo-halo {
       width: clamp(58px, 8vw, 68px);
       height: clamp(58px, 8vw, 68px);
@@ -131,11 +135,13 @@
       justify-content: center;
       margin-bottom: 12px;
     }
+
     .saas-logo-halo img {
       width: clamp(36px, 5vw, 42px);
       height: clamp(36px, 5vw, 42px);
       border-radius: 11px;
     }
+
     .saas-brand-title {
       font-family: var(--font-display);
       font-size: clamp(0.98rem, 1.8vw, 1.05rem);
@@ -144,6 +150,7 @@
       letter-spacing: -0.01em;
       line-height: 1.25;
     }
+
     .saas-brand-sub {
       font-size: clamp(0.68rem, 1.2vw, 0.72rem);
       font-weight: 600;
@@ -158,6 +165,7 @@
       text-align: center;
       margin-bottom: clamp(18px, 3vw, 24px);
     }
+
     .saas-heading h1 {
       font-family: var(--font-display);
       font-size: clamp(1.32rem, 2.8vw, 1.54rem);
@@ -166,6 +174,7 @@
       letter-spacing: -0.02em;
       margin: 0 0 6px;
     }
+
     .saas-heading p {
       font-size: clamp(0.84rem, 1.5vw, 0.89rem);
       color: #6B7280;
@@ -176,6 +185,7 @@
     .saas-field {
       margin-bottom: 16px;
     }
+
     .saas-field label {
       display: block;
       font-size: 0.81rem;
@@ -183,11 +193,13 @@
       color: #374151;
       margin-bottom: 6px;
     }
+
     .saas-input-wrap {
       position: relative;
       display: flex;
       align-items: center;
     }
+
     .saas-lead-ico {
       position: absolute;
       left: 12px;
@@ -195,6 +207,7 @@
       display: inline-flex;
       pointer-events: none;
     }
+
     .saas-input {
       width: 100%;
       height: 43px;
@@ -207,20 +220,25 @@
       font-size: 0.9rem;
       transition: border-color 140ms ease, box-shadow 140ms ease;
     }
+
     .saas-input.has-trail {
       padding-right: 40px;
     }
+
     .saas-input::placeholder {
       color: #9CA3AF;
     }
+
     .saas-input:hover {
       border-color: #D1D5DB;
     }
+
     .saas-input:focus {
       outline: none;
       border-color: #4F46E5;
       box-shadow: 0 0 0 3px rgba(165, 180, 252, 0.42);
     }
+
     .saas-eye-btn {
       position: absolute;
       right: 9px;
@@ -233,6 +251,7 @@
       display: inline-flex;
       transition: color 140ms ease, background 140ms ease;
     }
+
     .saas-eye-btn:hover {
       color: #312E81;
       background: #F5F7FF;
@@ -247,6 +266,7 @@
       margin: 4px 0 20px;
       flex-wrap: wrap;
     }
+
     .saas-remember {
       display: inline-flex;
       align-items: center;
@@ -256,6 +276,7 @@
       cursor: pointer;
       user-select: none;
     }
+
     .saas-remember input[type="checkbox"] {
       width: 15px;
       height: 15px;
@@ -263,6 +284,7 @@
       cursor: pointer;
       margin: 0;
     }
+
     .saas-forgot {
       background: none;
       border: none;
@@ -274,6 +296,7 @@
       cursor: pointer;
       transition: color 140ms ease;
     }
+
     .saas-forgot:hover {
       color: #4F46E5;
       text-decoration: underline;
@@ -300,17 +323,21 @@
       box-shadow: 0 2px 6px rgba(49, 46, 129, 0.22);
       transition: background 150ms ease, box-shadow 150ms ease, transform 80ms ease;
     }
+
     .saas-login-btn:hover:not(:disabled) {
       background: #4F46E5;
       box-shadow: 0 6px 16px rgba(79, 70, 229, 0.26);
     }
+
     .saas-login-btn:active:not(:disabled) {
       transform: translateY(1px);
     }
+
     .saas-login-btn:focus-visible {
       outline: 3px solid rgba(165, 180, 252, 0.65);
       outline-offset: 2px;
     }
+
     .saas-login-btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
@@ -326,6 +353,7 @@
       color: #6B7280;
       letter-spacing: 0.01em;
     }
+
     .saas-back-link {
       position: relative;
       z-index: 2;
@@ -337,6 +365,7 @@
       touch-action: manipulation;
       transition: color 140ms ease;
     }
+
     .saas-back-link:hover {
       color: #312E81;
     }
@@ -347,36 +376,57 @@
         max-width: 440px;
         padding: 40px 38px 32px;
       }
-      .saas-input { height: 46px; }
-      .saas-login-btn { min-height: 48px; }
+
+      .saas-input {
+        height: 46px;
+      }
+
+      .saas-login-btn {
+        min-height: 48px;
+      }
     }
 
     /* Tablets (641px – 1024px) */
     @media (min-width: 641px) and (max-width: 1024px) {
-      .saas-login-page { padding: 32px 24px; }
-      .saas-login-card { max-width: 430px; }
-      .saas-glow-blush-l, .saas-glow-blush-r { width: 340px; height: 280px; }
-      .saas-glow-lavender { width: 400px; height: 280px; }
+      .saas-login-page {
+        padding: 32px 24px;
+      }
+
+      .saas-login-card {
+        max-width: 430px;
+      }
+
+      .saas-glow-blush-l,
+      .saas-glow-blush-r {
+        width: 340px;
+        height: 280px;
+      }
+
+      .saas-glow-lavender {
+        width: 400px;
+        height: 280px;
+      }
     }
 
     /* Mobile Portrait & Phablets (<= 640px) */
     @media (max-width: 640px) {
       .saas-login-page {
         padding:
-          max(16px, env(safe-area-inset-top))
-          max(16px, env(safe-area-inset-right))
-          max(16px, env(safe-area-inset-bottom))
-          max(16px, env(safe-area-inset-left));
+          max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
       }
+
       .saas-login-card {
         max-width: 100%;
         border-radius: 14px;
         padding: 28px 20px 22px;
       }
+
       .saas-input {
         height: 46px;
-        font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+        font-size: 16px;
+        /* Prevents iOS Safari auto-zoom on focus */
       }
+
       .saas-eye-btn {
         right: 6px;
         min-width: 36px;
@@ -384,28 +434,53 @@
         align-items: center;
         justify-content: center;
       }
+
       .saas-meta-row {
         margin: 6px 0 20px;
         gap: 10px;
       }
-      .saas-remember, .saas-forgot {
+
+      .saas-remember,
+      .saas-forgot {
         font-size: 0.85rem;
         min-height: 32px;
         display: inline-flex;
         align-items: center;
       }
+
       .saas-remember input[type="checkbox"] {
         width: 17px;
         height: 17px;
       }
+
       .saas-login-btn {
         min-height: 48px;
         font-size: 0.95rem;
       }
-      .saas-glow-blush-l, .saas-glow-blush-r { width: 260px; height: 220px; filter: blur(60px); }
-      .saas-glow-lavender { width: 320px; height: 220px; filter: blur(60px); }
-      .saas-glow-blue { width: 240px; height: 180px; filter: blur(56px); }
-      .saas-top-dots { height: 110px; }
+
+      .saas-glow-blush-l,
+      .saas-glow-blush-r {
+        width: 260px;
+        height: 220px;
+        filter: blur(60px);
+      }
+
+      .saas-glow-lavender {
+        width: 320px;
+        height: 220px;
+        filter: blur(60px);
+      }
+
+      .saas-glow-blue {
+        width: 240px;
+        height: 180px;
+        filter: blur(56px);
+      }
+
+      .saas-top-dots {
+        height: 110px;
+      }
+
       #forgot-pw-modal .modal {
         padding: 20px 18px;
         border-radius: 14px;
@@ -414,13 +489,37 @@
 
     /* Compact Mobile Phones (<= 380px) */
     @media (max-width: 380px) {
-      .saas-login-card { padding: 24px 16px 20px; }
-      .saas-logo-halo { width: 54px; height: 54px; margin-bottom: 10px; }
-      .saas-logo-halo img { width: 34px; height: 34px; }
-      .saas-heading h1 { font-size: 1.28rem; }
-      .saas-heading p { font-size: 0.82rem; }
-      .saas-meta-row { gap: 6px 12px; }
-      .saas-card-footer { margin-top: 18px; padding-top: 14px; }
+      .saas-login-card {
+        padding: 24px 16px 20px;
+      }
+
+      .saas-logo-halo {
+        width: 54px;
+        height: 54px;
+        margin-bottom: 10px;
+      }
+
+      .saas-logo-halo img {
+        width: 34px;
+        height: 34px;
+      }
+
+      .saas-heading h1 {
+        font-size: 1.28rem;
+      }
+
+      .saas-heading p {
+        font-size: 0.82rem;
+      }
+
+      .saas-meta-row {
+        gap: 6px 12px;
+      }
+
+      .saas-card-footer {
+        margin-top: 18px;
+        padding-top: 14px;
+      }
     }
 
     /* Short Landscape Viewports (Phones rotated horizontally / compact netbooks) */
@@ -430,10 +529,12 @@
         padding-top: max(14px, env(safe-area-inset-top));
         padding-bottom: max(14px, env(safe-area-inset-bottom));
       }
+
       .saas-login-card {
         max-width: 440px;
         padding: 20px 26px 18px;
       }
+
       .saas-brand {
         flex-direction: row;
         justify-content: center;
@@ -441,19 +542,55 @@
         gap: 12px;
         margin-bottom: 12px;
       }
-      .saas-logo-halo { width: 44px; height: 44px; margin-bottom: 0; }
-      .saas-logo-halo img { width: 28px; height: 28px; }
-      .saas-heading { margin-bottom: 14px; }
-      .saas-heading h1 { font-size: 1.25rem; margin-bottom: 2px; }
-      .saas-field { margin-bottom: 11px; }
-      .saas-input { height: 40px; }
-      .saas-meta-row { margin: 2px 0 14px; }
-      .saas-login-btn { min-height: 42px; }
-      .saas-card-footer { margin-top: 14px; padding-top: 10px; }
-      .saas-back-link { margin-top: 10px; }
+
+      .saas-logo-halo {
+        width: 44px;
+        height: 44px;
+        margin-bottom: 0;
+      }
+
+      .saas-logo-halo img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .saas-heading {
+        margin-bottom: 14px;
+      }
+
+      .saas-heading h1 {
+        font-size: 1.25rem;
+        margin-bottom: 2px;
+      }
+
+      .saas-field {
+        margin-bottom: 11px;
+      }
+
+      .saas-input {
+        height: 40px;
+      }
+
+      .saas-meta-row {
+        margin: 2px 0 14px;
+      }
+
+      .saas-login-btn {
+        min-height: 42px;
+      }
+
+      .saas-card-footer {
+        margin-top: 14px;
+        padding-top: 10px;
+      }
+
+      .saas-back-link {
+        margin-top: 10px;
+      }
     }
   </style>
 </head>
+
 <body>
   <main class="saas-login-page">
     <!-- Soft Pastel Gradient Background Layer -->
@@ -487,7 +624,9 @@
           <label for="identifier">User ID / Username</label>
           <div class="saas-input-wrap">
             <span class="saas-lead-ico" id="id-lead-ico"></span>
-            <input id="identifier" name="quiz_login_id" type="text" class="saas-input" placeholder="Enter your ID or username" value="" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" readonly required />
+            <input id="identifier" name="quiz_login_id" type="text" class="saas-input"
+              placeholder="Enter your ID or username" value="" autocomplete="off" autocorrect="off"
+              autocapitalize="none" spellcheck="false" readonly required />
           </div>
         </div>
 
@@ -495,7 +634,8 @@
           <label for="password">Password</label>
           <div class="saas-input-wrap">
             <span class="saas-lead-ico" id="pw-lead-ico"></span>
-            <input id="password" name="quiz_login_key" type="password" class="saas-input has-trail" placeholder="Enter your password" value="" autocomplete="new-password" readonly required />
+            <input id="password" name="quiz_login_key" type="password" class="saas-input has-trail"
+              placeholder="Enter your password" value="" autocomplete="new-password" readonly required />
             <button type="button" class="saas-eye-btn" id="toggle-pw-btn" aria-label="Show password"></button>
           </div>
         </div>
@@ -516,7 +656,8 @@
       </form>
 
       <div id="active-session-bar" style="display:none;margin-top:14px;text-align:center;">
-        <a href="#" id="return-dashboard-link" class="btn btn-outline btn-sm" style="width:100%;">Return to Your Dashboard</a>
+        <a href="#" id="return-dashboard-link" class="btn btn-outline btn-sm" style="width:100%;">Return to Your
+          Dashboard</a>
       </div>
 
       <div class="saas-card-footer">
@@ -535,10 +676,13 @@
         <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal('forgot-pw-modal')">&times;</button>
       </div>
       <div style="font-size:0.9rem;color:var(--slate);line-height:1.6;">
-        <p style="margin-bottom:10px;">For account security, self-service password reset is not enabled on this portal:</p>
+        <p style="margin-bottom:10px;">For account security, self-service password reset is not enabled on this portal:
+        </p>
         <ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;">
-          <li><strong>Students:</strong> Contact your department administrator to generate a new password from Student Management.</li>
-          <li><strong>Administrators:</strong> Ask your system owner to update your password in the database or environment setup.</li>
+          <li><strong>Students:</strong> Contact your department administrator to generate a new password from Student
+            Management.</li>
+          <li><strong>Administrators:</strong> Ask your system owner to update your password in the database or
+            environment setup.</li>
         </ul>
       </div>
       <div class="modal-footer">
@@ -644,4 +788,5 @@
     });
   </script>
 </body>
+
 </html>

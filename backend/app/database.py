@@ -1,13 +1,14 @@
 """SQLAlchemy database engine, pooling, SSL setup (Aiven MySQL), and session management."""
 import ssl
+import sys
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Generator
+from typing import Generator, Optional
 
 from sqlalchemy import create_engine, event
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
-from sqlalchemy.pool import QueuePool
+from sqlalchemy.pool import NullPool, QueuePool
 
 from app.config import get_settings
 
@@ -15,6 +16,9 @@ from app.config import get_settings
 class Base(DeclarativeBase):
     """Base declarative class for all SQLAlchemy ORM models."""
     pass
+
+
+_engine_init_error: Optional[str] = None
 
 
 def _build_mysql_ssl_context(settings) -> ssl.SSLContext:
@@ -82,21 +86,40 @@ def _build_engine() -> Engine:
     if settings.effective_ssl_required:
         connect_args["ssl"] = _build_mysql_ssl_context(settings)
 
+    pool_kwargs = (
+        {"poolclass": NullPool}
+        if (settings.is_vercel and settings.DB_USE_NULL_POOL)
+        else {
+            "poolclass": QueuePool,
+            "pool_size": settings.effective_pool_size,
+            "max_overflow": settings.effective_max_overflow,
+            "pool_timeout": min(settings.DB_POOL_TIMEOUT, 15) if settings.is_vercel else settings.DB_POOL_TIMEOUT,
+            "pool_recycle": min(settings.DB_POOL_RECYCLE, 300) if settings.is_vercel else settings.DB_POOL_RECYCLE,
+            "pool_pre_ping": True,
+        }
+    )
+
     return create_engine(
         url,
-        poolclass=QueuePool,
-        pool_size=settings.effective_pool_size,
-        max_overflow=settings.effective_max_overflow,
-        pool_timeout=min(settings.DB_POOL_TIMEOUT, 15) if settings.is_vercel else settings.DB_POOL_TIMEOUT,
-        pool_recycle=min(settings.DB_POOL_RECYCLE, 300) if settings.is_vercel else settings.DB_POOL_RECYCLE,
-        pool_pre_ping=True,
         connect_args=connect_args,
         future=True,
         echo=False,
+        **pool_kwargs,
     )
 
 
-engine: Engine = _build_engine()
+def _safe_init_engine() -> Optional[Engine]:
+    """Create engine safely so a malformed DATABASE_URL on Vercel surfaces via /api/health instead of crashing import."""
+    global _engine_init_error
+    try:
+        return _build_engine()
+    except Exception as exc:
+        _engine_init_error = f"{type(exc).__name__}: Invalid DATABASE_URL or database configuration."
+        print(f"[DB ENGINE INIT ERROR] {_engine_init_error}", file=sys.stderr, flush=True)
+        return None
+
+
+engine: Optional[Engine] = _safe_init_engine()
 SessionLocal = sessionmaker(
     bind=engine,
     autoflush=False,
@@ -106,8 +129,14 @@ SessionLocal = sessionmaker(
 )
 
 
+def get_db_init_error() -> Optional[str]:
+    return _engine_init_error
+
+
 def get_db() -> Generator[Session, None, None]:
     """FastAPI dependency yielding a database session with safe cleanup."""
+    if engine is None:
+        raise RuntimeError(_engine_init_error or "Database engine is not initialized.")
     db = SessionLocal()
     try:
         yield db
@@ -131,6 +160,8 @@ def transaction(db: Session):
 
 def init_db() -> None:
     """Create all database tables if they do not exist."""
+    if engine is None:
+        raise RuntimeError(_engine_init_error or "Database engine is not initialized.")
     # Import models so metadata is populated
     from app import models  # noqa: F401
     Base.metadata.create_all(bind=engine)

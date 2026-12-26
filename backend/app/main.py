@@ -12,7 +12,7 @@ from sqlalchemy import text
 
 from app.auth.security import hash_password
 from app.config import get_settings
-from app.database import SessionLocal, engine, init_db
+from app.database import SessionLocal, engine, get_db_init_error, init_db
 from app.models import Admin, AppSetting
 from app.routes import (
     admin_dashboard,
@@ -139,6 +139,16 @@ app.include_router(settings_route.router)
 
 @app.get("/api/health", tags=["Health"])
 def health_check():
+    init_err = get_db_init_error()
+    if init_err:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "error",
+                "database": "invalid_config",
+                "detail": init_err,
+            },
+        )
     if cfg.is_vercel and not cfg.has_external_database:
         return JSONResponse(
             status_code=503,

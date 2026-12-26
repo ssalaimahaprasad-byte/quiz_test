@@ -16,6 +16,9 @@ def normalize_mysql_url(raw_url: str) -> Tuple[str, bool]:
     Returns (normalized_url, ssl_mode_implied).
     """
     url = (raw_url or "").strip()
+    # Strip accidental matching surrounding quotes pasted into env var UIs
+    if len(url) >= 2 and url[0] == url[-1] and url[0] in ('"', "'"):
+        url = url[1:-1].strip()
     ssl_implied = False
     if not url:
         return url, False
@@ -80,6 +83,7 @@ class Settings(BaseSettings):
     DB_MAX_OVERFLOW: int = 35
     DB_POOL_TIMEOUT: int = 30
     DB_POOL_RECYCLE: int = 1800
+    DB_USE_NULL_POOL: bool = True  # Applies on Vercel serverless only; avoids exhausting Aiven max_connections
     SKIP_DB_INIT_ON_STARTUP: bool = False
 
     # Optional Redis
